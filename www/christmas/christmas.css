@@ -1,0 +1,962 @@
+/* =====================================================================
+   ĐIỂM DANH · MÙA GIÁNG SINH 2026 — lớp giao diện "Đêm Thánh"
+   Chỉ là CSS phủ lên app gốc. Không đổi cấu trúc HTML / ID / hành vi JS.
+   Tinh thần: thông xanh tuyết phủ · vàng ấm máng cỏ · đỏ quả tầm xuân,
+   thuỷ tinh sương giá, sao và tuyết rơi rất nhẹ.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. BẢNG MÀU — SÁNG (giấy kem ấm, rừng thông sương sớm, vàng mật ong)
+   --------------------------------------------------------------------- */
+:root {
+  --x-gold: #c9973f;
+  --x-gold-hi: #f4d792;
+  --x-gold-deep: #986a22;
+  --x-red: #b3262e;
+  --x-red-soft: #f6e2df;
+  --x-pine: #0e4d3d;
+  --x-night: #071b17;
+  --x-cream: #fffaf0;
+  --x-shadow: 20, 44, 34;
+
+  --bg: #f2ecdf;
+  --surface: #fffaf0;
+  --surface-2: #f4eddf;
+  --raise: #fffdf7;
+  --ink: #1b2b25;
+  --ink-soft: #58665e;
+  --ink-faint: #7b867e;
+  --line: rgba(28, 56, 45, .10);
+  --line-strong: rgba(28, 56, 45, .19);
+
+  --brand: #14624c;
+  --brand-2: #1f8063;
+  --brand-ink: #0b3e31;
+  --on-brand: #fdf9ee;
+  --gold: #c9973f;
+  --gold-2: #a97a2a;
+  --gold-soft: #f7ecd3;
+  --link: #1a7258;
+
+  --present-b: #dcefe2;
+  --present-t: #17794c;
+  --absent-b: #e7e1f5;
+  --absent-t: #6650a4;
+  --excused-b: #dbe9f7;
+  --excused-t: #2a67a8;
+  --late-b: #f6ebc8;
+  --late-t: #94701a;
+  --unexcused-b: #f7dedb;
+  --unexcused-t: #b8453f;
+  --quit-b: #e6ebe5;
+  --quit-t: #5d6a63;
+  --danger: #b8453f;
+
+  --hero-a: #17604b;
+  --hero-b: #082e26;
+  --on-hero: #fdf8ec;
+  --eyebrow-hi: #f4d792;
+
+  --scrim: rgba(6, 20, 16, .48);
+  --bg-glow: #f7f1e4;
+  --flame-soft: #fbe9d2;
+
+  --glass: rgba(255, 250, 240, .68);
+  --glass-solid: rgba(255, 251, 243, .97);
+  --glass-line: rgba(255, 255, 255, .88);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .96), inset 0 -1px 1px rgba(201, 151, 63, .16);
+  --glass-shadow: 0 18px 40px -18px rgba(var(--x-shadow), .46), 0 3px 12px -5px rgba(var(--x-shadow), .18);
+  --sheen: .52;
+
+  --bubble: rgba(255, 252, 245, .91);
+  --bubble-line: rgba(255, 255, 255, .96);
+  --bubble-hi: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(201, 151, 63, .10);
+  --bubble-shadow: 0 1px 2px rgba(60, 45, 20, .05), 0 18px 34px -22px rgba(60, 45, 20, .38);
+
+  --fill: rgba(128, 118, 94, .11);
+  --fill-2: rgba(128, 118, 94, .20);
+  --field: rgba(255, 252, 246, .88);
+  --thumb: #fffdf7;
+  --tab-pill: rgba(20, 98, 76, .12);
+  --sheet: rgba(252, 247, 238, .93);
+  --edge: rgba(243, 237, 226, .96);
+
+  --snow-1: rgba(201, 151, 63, .34);
+  --snow-2: rgba(116, 148, 132, .24);
+  --snow-3: rgba(255, 255, 255, .78);
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------
+   2. BẢNG MÀU — TỐI (đêm thông xanh thẫm, vàng đèn dầu, tuyết lấp lánh)
+   --------------------------------------------------------------------- */
+:root[data-theme="dark"],
+:root.auto-dark {
+  --x-gold: #e7b75c;
+  --x-gold-hi: #f7d996;
+  --x-gold-deep: #a87328;
+  --x-red: #e06068;
+  --x-cream: #f7f1e3;
+
+  --bg: #081511;
+  --surface: #12241e;
+  --surface-2: #162b24;
+  --raise: #193028;
+  --ink: #f5f0e4;
+  --ink-soft: #b7c2b9;
+  --ink-faint: #8c9a92;
+  --line: rgba(255, 236, 200, .09);
+  --line-strong: rgba(255, 236, 200, .18);
+
+  /* Ở nền tối, sắc vàng đèn nến trở thành màu nhấn chính */
+  --brand: #e9bb63;
+  --brand-2: #f5d38d;
+  --brand-ink: #a06a20;
+  --on-brand: #1f1708;
+  --gold: #f0c675;
+  --gold-2: #e8b65e;
+  --gold-soft: #3a301c;
+  --link: #f0c675;
+
+  --present-b: #1c4637;
+  --present-t: #72e6ab;
+  --absent-b: #36335c;
+  --absent-t: #b9a6ff;
+  --excused-b: #223c5b;
+  --excused-t: #82bdff;
+  --late-b: #493e29;
+  --late-t: #f6ca6c;
+  --unexcused-b: #47242a;
+  --unexcused-t: #ff8d8d;
+  --quit-b: #1a2e27;
+  --quit-t: #a3b2aa;
+  --danger: #f26b6b;
+
+  --hero-a: #14483a;
+  --hero-b: #061c17;
+  --on-hero: #f8f2e3;
+  --eyebrow-hi: #f4d792;
+
+  --scrim: rgba(2, 10, 8, .68);
+  --bg-glow: #0e201b;
+  --flame-soft: #33271a;
+
+  --glass: rgba(20, 39, 33, .64);
+  --glass-solid: rgba(14, 29, 24, .97);
+  --glass-line: rgba(247, 217, 150, .18);
+  --glass-hi: inset 0 1px 0 rgba(255, 240, 205, .14), inset 0 -1px 1px rgba(0, 0, 0, .25);
+  --glass-shadow: 0 20px 44px -16px rgba(0, 0, 0, .82), 0 4px 12px -5px rgba(0, 0, 0, .55);
+  --sheen: .10;
+
+  --bubble: rgba(17, 36, 30, .84);
+  --bubble-line: rgba(247, 217, 150, .10);
+  --bubble-hi: inset 0 1px 0 rgba(255, 240, 205, .09), inset 0 0 0 1px rgba(247, 217, 150, .035);
+  --bubble-shadow: 0 1px 2px rgba(0, 0, 0, .34), 0 20px 38px -22px rgba(0, 0, 0, .85);
+
+  --fill: rgba(190, 205, 195, .12);
+  --fill-2: rgba(190, 205, 195, .21);
+  --field: rgba(255, 250, 236, .065);
+  --thumb: rgba(255, 244, 216, .12);
+  --tab-pill: rgba(233, 187, 99, .15);
+  --sheet: rgba(13, 29, 24, .93);
+  --edge: rgba(8, 21, 17, .96);
+
+  --snow-1: rgba(255, 255, 255, .56);
+  --snow-2: rgba(247, 217, 150, .48);
+  --snow-3: rgba(255, 255, 255, .3);
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------
+   3. BIẾN THỂ MÀU THEO LỚP (màu khăn) — vẫn giữ sắc Giáng Sinh
+   --------------------------------------------------------------------- */
+:root[data-class="pink"] {
+  --brand: #a51d3f; --brand-2: #c62c50; --brand-ink: #74122c; --on-brand: #fff9f4;
+  --link: #a51d3f; --eyebrow-hi: #f4d792;
+  --hero-a: #9f1c3c; --hero-b: #4b0c20;
+  --tab-pill: rgba(165, 29, 63, .13);
+}
+:root[data-class="green"] {
+  --brand: #14624c; --brand-2: #1f8063; --brand-ink: #0b3e31; --on-brand: #fdf9ee;
+  --link: #1a7258; --eyebrow-hi: #f4d792;
+  --hero-a: #17604b; --hero-b: #082e26;
+  --tab-pill: rgba(20, 98, 76, .12);
+}
+:root[data-class="blue"] {
+  --brand: #234a8f; --brand-2: #2f63b8; --brand-ink: #16305f; --on-brand: #f8faff;
+  --link: #234a8f; --eyebrow-hi: #f4d792;
+  --hero-a: #1e3a7a; --hero-b: #0b1738;
+  --tab-pill: rgba(35, 74, 143, .13);
+}
+:root[data-class="gold"] {
+  --brand: #9a6a1f; --brand-2: #b98532; --brand-ink: #6b4712; --on-brand: #fffbf2;
+  --link: #8f611c; --eyebrow-hi: #f6dda2;
+  --hero-a: #8f611c; --hero-b: #3c2608;
+  --tab-pill: rgba(154, 106, 31, .14);
+}
+:root[data-class="brown"] {
+  --brand: #7d4f2a; --brand-2: #986339; --brand-ink: #4f2f15; --on-brand: #fffaf2;
+  --link: #7d4f2a; --eyebrow-hi: #f4d792;
+  --hero-a: #6d4525; --hero-b: #2c180a;
+  --tab-pill: rgba(125, 79, 42, .15);
+}
+:root[data-class="black"] {
+  --brand: #343b39; --brand-2: #4d5551; --brand-ink: #171b1a; --on-brand: #fffaf0;
+  --link: #4a5550; --eyebrow-hi: #f4d792;
+  --hero-a: #2a322f; --hero-b: #0e1211;
+  --tab-pill: rgba(52, 59, 57, .14);
+}
+
+:root[data-class="pink"][data-theme="dark"], :root[data-class="pink"].auto-dark {
+  --brand: #e9bb63; --brand-2: #f5d38d; --brand-ink: #a06a20; --on-brand: #1f1708; --link: #f0c675;
+  --hero-a: #7d1734; --hero-b: #330814; --tab-pill: rgba(233, 187, 99, .15);
+}
+:root[data-class="green"][data-theme="dark"], :root[data-class="green"].auto-dark {
+  --brand: #e9bb63; --brand-2: #f5d38d; --brand-ink: #a06a20; --on-brand: #1f1708; --link: #f0c675;
+  --hero-a: #14483a; --hero-b: #061c17; --tab-pill: rgba(233, 187, 99, .15);
+}
+:root[data-class="blue"][data-theme="dark"], :root[data-class="blue"].auto-dark {
+  --brand: #e9bb63; --brand-2: #f5d38d; --brand-ink: #a06a20; --on-brand: #1f1708; --link: #f0c675;
+  --hero-a: #1a2f68; --hero-b: #080f2a; --tab-pill: rgba(233, 187, 99, .15);
+}
+:root[data-class="gold"][data-theme="dark"], :root[data-class="gold"].auto-dark {
+  --brand: #e9bb63; --brand-2: #f5d38d; --brand-ink: #a06a20; --on-brand: #1f1708; --link: #f0c675;
+  --hero-a: #6e4a17; --hero-b: #2a1b08; --tab-pill: rgba(233, 187, 99, .15);
+}
+:root[data-class="brown"][data-theme="dark"], :root[data-class="brown"].auto-dark {
+  --brand: #e9bb63; --brand-2: #f5d38d; --brand-ink: #a06a20; --on-brand: #1f1708; --link: #f0c675;
+  --hero-a: #5c3a1e; --hero-b: #24140a; --tab-pill: rgba(233, 187, 99, .15);
+}
+:root[data-class="black"][data-theme="dark"], :root[data-class="black"].auto-dark {
+  --brand: #e9bb63; --brand-2: #f5d38d; --brand-ink: #a06a20; --on-brand: #1f1708; --link: #f0c675;
+  --hero-a: #1d2623; --hero-b: #080c0b; --tab-pill: rgba(233, 187, 99, .15);
+}
+
+/* ---------------------------------------------------------------------
+   4. NỀN: GIỮ NGUYÊN nền rừng thông gốc (bg-login.jpg) của app,
+      THÊM lớp nền Giáng Sinh (hang đá — bg-giang-sinh.jpg) từ mép dưới
+   --------------------------------------------------------------------- */
+body { background: var(--bg); }
+::selection { background: rgba(233, 187, 99, .35); }
+
+/* Các màn trong app: nền gốc ở nguyên vị trí; hang đá hiện lên từ mép dưới,
+   hoà dần vào nền rừng thông (không đổi ảnh nền gốc) */
+.wall::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: min(40vh, 330px);
+  pointer-events: none;
+  background: url(../assets/bg-giang-sinh.jpg) center 64% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .28) 14%, #000 40%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .28) 14%, #000 40%);
+}
+/* Trang đăng nhập: cùng lớp hang đá đó, cao hơn để thấy rõ Chúa Hài Đồng và chiên non */
+.xmas-scene {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: min(46vh, 388px);
+  z-index: 1;
+  pointer-events: none;
+  background: url(../assets/bg-giang-sinh.jpg) center 80% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .32) 15%, #000 42%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .32) 15%, #000 42%);
+}
+
+/* Tuyết / bụi vàng: thuần CSS, nằm trên nội dung nhưng dưới thanh tab & sheet */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--snow-1) 0 1.5px, transparent 2.2px),
+    radial-gradient(circle, var(--snow-2) 0 1px, transparent 1.8px),
+    radial-gradient(circle, var(--snow-3) 0 2px, transparent 2.8px);
+  background-size: 230px 230px, 160px 160px, 310px 310px;
+  background-position: 0 0, 44px 72px, 128px 30px;
+  background-repeat: repeat;
+  opacity: .9;
+  animation: xmasSnow 28s linear infinite;
+}
+@keyframes xmasSnow {
+  to { background-position: 0 230px, 44px 232px, 128px 340px; }
+}
+:root.no-fx .xmas-snow { animation: none; }
+
+/* ---------------------------------------------------------------------
+   5. THANH TIÊU ĐỀ + TIÊU ĐỀ LỚN + THANH TAB
+   --------------------------------------------------------------------- */
+.nb::before { background: linear-gradient(180deg, var(--edge) 0%, var(--edge) 52%, transparent 100%); }
+.gbtn, .gcap {
+  background: linear-gradient(180deg, rgba(255, 252, 244, .86) 0%, rgba(255, 246, 230, .58) 100%), var(--glass);
+  border: 1px solid rgba(201, 151, 63, .36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 8px 20px -10px rgba(var(--x-shadow), .42);
+}
+:root[data-theme="dark"] .gbtn, :root.auto-dark .gbtn,
+:root[data-theme="dark"] .gcap, :root.auto-dark .gcap {
+  background: linear-gradient(180deg, rgba(255, 244, 216, .10) 0%, rgba(255, 244, 216, .02) 100%), var(--glass);
+  border-color: rgba(247, 217, 150, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, .14), 0 10px 22px -12px rgba(0, 0, 0, .7);
+}
+.gbtn { color: var(--ink); }
+.gcap > button { color: var(--ink); }
+.gcap > button:active { background: rgba(201, 151, 63, .16); }
+
+.lt { padding: 4px 20px 14px; }
+.lt h1 {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+.lt h1::after {
+  content: "";
+  display: inline-block;
+  width: .36em;
+  height: .36em;
+  margin-left: .26em;
+  vertical-align: .22em;
+  background: linear-gradient(135deg, #fff3cf 0%, #ecc36c 45%, #b77f2b 100%);
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  filter: drop-shadow(0 2px 4px rgba(150, 100, 30, .4));
+}
+:root[data-theme="dark"] .lt h1::after,
+:root.auto-dark .lt h1::after { filter: drop-shadow(0 0 7px rgba(243, 213, 138, .65)); }
+.lt-sub { color: var(--ink-soft); }
+
+.sec-eyebrow { margin: 22px 6px 10px; }
+.sec-eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201, 151, 63, .38), rgba(201, 151, 63, 0));
+}
+.sec-eyebrow > .eyebrow { color: var(--gold-2); letter-spacing: .11em; font-weight: 700; }
+
+.tabbar {
+  height: 66px;
+  border-radius: 34px;
+  background: linear-gradient(180deg, rgba(255, 252, 244, .82) 0%, rgba(255, 247, 232, .62) 100%), var(--glass);
+  border: 1px solid rgba(201, 151, 63, .42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .96), 0 20px 38px -18px rgba(var(--x-shadow), .58), 0 5px 14px -8px rgba(var(--x-shadow), .25);
+}
+:root[data-theme="dark"] .tabbar, :root.auto-dark .tabbar {
+  background: linear-gradient(180deg, rgba(255, 244, 216, .10) 0%, rgba(255, 244, 216, .02) 100%), var(--glass);
+  border-color: rgba(247, 217, 150, .24);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, .15), 0 22px 44px -16px rgba(0, 0, 0, .88), 0 0 0 1px rgba(0, 0, 0, .2);
+}
+.tabbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+}
+:root[data-theme="dark"] .tabbar::after, :root.auto-dark .tabbar::after { box-shadow: inset 0 0 0 1px rgba(255, 240, 205, .04); }
+.tb-bubble {
+  top: 5px;
+  bottom: 5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 70%), var(--tab-pill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 0 1px rgba(201, 151, 63, .2), 0 6px 14px -8px rgba(var(--x-shadow), .35);
+}
+:root[data-theme="dark"] .tb-bubble, :root.auto-dark .tb-bubble {
+  background: linear-gradient(180deg, rgba(255, 240, 200, .16), rgba(255, 240, 200, .04)), var(--tab-pill);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, .28), inset 0 0 0 1px rgba(247, 217, 150, .28), 0 8px 16px -8px rgba(0, 0, 0, .6);
+}
+.tabbar a { color: var(--ink-soft); font-weight: 650; }
+.tabbar a.on { color: var(--brand); }
+.tabbar a.on svg { filter: drop-shadow(0 2px 5px rgba(201, 151, 63, .35)); }
+:root[data-theme="dark"] .tabbar a.on svg, :root.auto-dark .tabbar a.on svg { filter: drop-shadow(0 0 7px rgba(243, 213, 138, .55)); }
+
+/* ---------------------------------------------------------------------
+   6. THẺ, BONG BÓNG, BIỂU TƯỢNG
+   --------------------------------------------------------------------- */
+.card {
+  border-radius: 28px;
+  background: var(--bubble);
+  border: 1px solid var(--bubble-line);
+  box-shadow: var(--bubble-hi), var(--bubble-shadow);
+}
+.card.pad { padding: 16px 17px; }
+
+.cico {
+  position: relative;
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -2px 4px rgba(0, 0, 0, .14), 0 8px 16px -8px rgba(0, 0, 0, .42), 0 0 0 1px rgba(255, 236, 190, .28);
+}
+.cico::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #fff5d6 0%, #e5b65c 55%, #b27a24 100%);
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ava { box-shadow: 0 3px 10px -3px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.ava.g { box-shadow: 0 0 0 2px rgba(233, 187, 99, .62), 0 0 0 5px rgba(233, 187, 99, .13), 0 6px 16px -4px rgba(0, 0, 0, .3); }
+
+.chip { border-radius: 999px; }
+.stat { border-radius: 20px; }
+
+/* Huy hiệu cấp bậc: đỏ quả tầm xuân dịu hơn, viền vàng như dây kim tuyến */
+.rk-ht, .rk-dt { --rk-bg: #a8202c; --rk-t: #fff6e6; --rk-ring: rgba(243, 213, 138, .85); }
+:root[data-theme="dark"] .rk-ht, :root.auto-dark .rk-ht,
+:root[data-theme="dark"] .rk-dt, :root.auto-dark .rk-dt { --rk-bg: #b72434; --rk-t: #fff3dd; --rk-ring: rgba(243, 213, 138, .7); }
+.rk { box-shadow: inset 0 0 0 1.5px var(--rk-ring), inset 0 1px 0 rgba(255, 255, 255, .22); }
+.rk-dot { box-shadow: inset 0 0 0 1.5px var(--rk-ring), 0 0 0 2px rgba(243, 213, 138, .12); }
+
+/* ---------------------------------------------------------------------
+   7. NÚT, Ô TÌM KIẾM, SEGMENT, PILL
+   --------------------------------------------------------------------- */
+.btn {
+  border: 1px solid rgba(243, 213, 138, .34);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(155deg, var(--brand-2) 0%, var(--brand) 58%, var(--brand-ink) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(0, 0, 0, .16), 0 16px 28px -16px rgba(var(--x-shadow), .8), 0 0 0 1px rgba(0, 0, 0, .04);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .16);
+}
+:root[data-theme="dark"] .btn:not(.gold):not(.ghost),
+:root.auto-dark .btn:not(.gold):not(.ghost) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .3) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(155deg, var(--brand-2) 0%, var(--brand) 55%, var(--brand-ink) 100%);
+  border-color: rgba(255, 240, 200, .42);
+  text-shadow: none;
+}
+.btn.gold {
+  color: #2a1d05;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(155deg, #fbe4a5 0%, #e8ba5d 46%, #c89438 100%);
+  border-color: rgba(255, 244, 210, .62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 0 rgba(120, 78, 10, .25), 0 16px 28px -14px rgba(170, 118, 30, .75);
+  text-shadow: 0 1px 0 rgba(255, 244, 210, .35);
+}
+.btn.ghost {
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, var(--sheen)) 0%, rgba(255, 255, 255, 0) 60%), var(--field);
+  border-color: rgba(201, 151, 63, .24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 8px 18px -14px rgba(var(--x-shadow), .5);
+  text-shadow: none;
+}
+:root[data-theme="dark"] .btn.ghost, :root.auto-dark .btn.ghost {
+  border-color: rgba(247, 217, 150, .2);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, .12), 0 8px 18px -12px rgba(0, 0, 0, .6);
+}
+
+.searchbar {
+  height: 48px;
+  background: var(--field);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), inset 0 0 0 1px rgba(201, 151, 63, .24), 0 10px 22px -18px rgba(var(--x-shadow), .55);
+  color: var(--ink-faint);
+}
+:root[data-theme="dark"] .searchbar, :root.auto-dark .searchbar {
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, .1), inset 0 0 0 1px rgba(247, 217, 150, .18), 0 10px 22px -16px rgba(0, 0, 0, .6);
+}
+.searchbar:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--gold), 0 0 0 4px rgba(201, 151, 63, .16);
+}
+.searchbar input::placeholder { color: var(--ink-faint); }
+
+.seg {
+  background: rgba(128, 112, 82, .10);
+  box-shadow: inset 0 0 0 1px rgba(160, 130, 80, .16), inset 0 1px 2px rgba(60, 40, 10, .06);
+}
+:root[data-theme="dark"] .seg, :root.auto-dark .seg {
+  background: rgba(0, 0, 0, .24);
+  box-shadow: inset 0 0 0 1px rgba(247, 217, 150, .1), inset 0 2px 4px rgba(0, 0, 0, .28);
+}
+.seg.thumb::before {
+  background: linear-gradient(180deg, #fffdf8 0%, #fff6e4 100%);
+  box-shadow: 0 4px 12px -4px rgba(60, 40, 10, .3), inset 0 1px 0 #fff, 0 0 0 1px rgba(201, 151, 63, .26);
+}
+:root[data-theme="dark"] .seg.thumb::before, :root.auto-dark .seg.thumb::before {
+  background: linear-gradient(180deg, #39493f 0%, #283931 100%);
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 240, 205, .18), 0 0 0 1px rgba(247, 217, 150, .24);
+}
+.seg button { color: var(--ink-soft); }
+.seg button.on { color: var(--ink); }
+
+.ipill {
+  background: var(--bubble);
+  box-shadow: inset 0 0 0 1px rgba(201, 151, 63, .24), var(--bubble-shadow);
+}
+.ipill svg { color: var(--gold-2); }
+.ipill.gold { background: var(--gold-soft); box-shadow: inset 0 0 0 1px rgba(201, 151, 63, .3); }
+
+.pick {
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px rgba(201, 151, 63, .22), 0 4px 10px -8px rgba(var(--x-shadow), .4);
+}
+.pick.on { box-shadow: inset 0 0 0 1.5px currentColor, 0 6px 12px -8px rgba(var(--x-shadow), .35); }
+
+.pickbtn {
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px rgba(201, 151, 63, .22), 0 6px 14px -12px rgba(0, 0, 0, .4);
+}
+
+/* ---------------------------------------------------------------------
+   8. HERO TRANG CHỦ — tâm điểm Giáng Sinh
+   --------------------------------------------------------------------- */
+.hero {
+  border-radius: 34px !important;
+  padding: 19px 20px 20px !important;
+  border: 1px solid rgba(255, 236, 190, .22);
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 15px),
+    radial-gradient(110% 120% at 100% 0%, rgba(243, 213, 138, .2) 0%, transparent 50%),
+    linear-gradient(152deg, var(--hero-a) 0%, var(--hero-b) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    inset 0 0 0 1px rgba(255, 255, 255, .035),
+    0 26px 48px -24px rgba(4, 24, 19, .88),
+    0 8px 20px -12px rgba(4, 24, 19, .48);
+  isolation: isolate;
+}
+.hero::after { display: none; }
+.hero::before { opacity: .65; }
+.hero > .xmas-hero-art { position: absolute; z-index: 1; }
+.hero > .row { position: relative; z-index: 2; }
+
+.xmas-hero-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.xh-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(72% 96% at 98% 0%, rgba(255, 224, 150, .42) 0%, rgba(255, 224, 150, 0) 58%),
+    radial-gradient(60% 86% at 0% 100%, rgba(226, 84, 92, .26) 0%, rgba(226, 84, 92, 0) 66%);
+}
+.xh-thread {
+  position: absolute;
+  top: -2px;
+  width: 1.5px;
+  background: linear-gradient(180deg, rgba(243, 213, 138, .08), rgba(243, 213, 138, .78));
+  z-index: 2;
+}
+.xh-thread.t1 { right: 31px; height: 70px; }
+.xh-thread.t2 { right: 132px; height: 18px; }
+.xh-bauble { position: absolute; border-radius: 50%; z-index: 3; }
+.xh-bauble.b1 {
+  right: -30px;
+  top: 56px;
+  width: 122px;
+  height: 122px;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, 0) 23%),
+    radial-gradient(circle at 70% 80%, rgba(84, 44, 8, .55) 0%, rgba(84, 44, 8, 0) 48%),
+    linear-gradient(155deg, #fae6ad 0%, #e8b65a 32%, #bd812c 68%, #7d4b13 100%);
+  box-shadow:
+    inset -8px -10px 18px rgba(72, 38, 6, .45),
+    inset 7px 7px 14px rgba(255, 245, 214, .35),
+    0 16px 30px -12px rgba(0, 0, 0, .65),
+    0 0 0 1px rgba(255, 238, 190, .28);
+}
+.xh-bauble.b1::before {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 29%;
+  height: 15px;
+  background: linear-gradient(180deg, #d94950 0%, #a51e28 55%, #7c111a 100%);
+  border-top: 1.5px solid rgba(255, 228, 160, .72);
+  border-bottom: 1.5px solid rgba(255, 228, 160, .5);
+  transform: rotate(-11deg);
+  box-shadow: 0 2px 5px rgba(50, 10, 10, .35);
+}
+.xh-bauble.b1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 24px;
+  height: 12px;
+  margin-left: -12px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #f7e0a6, #c08a34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 2px 4px rgba(0, 0, 0, .3);
+}
+.xh-bauble.b2 {
+  right: 113px;
+  top: 12px;
+  width: 38px;
+  height: 38px;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .88) 0%, rgba(255, 255, 255, 0) 25%),
+    linear-gradient(150deg, #f27077 0%, #cf3540 45%, #8a131e 100%);
+  box-shadow: inset -4px -5px 8px rgba(60, 8, 12, .4), 0 8px 16px -6px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 238, 190, .24);
+}
+.xh-bauble.b2::before {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 34%;
+  height: 6px;
+  background: linear-gradient(180deg, #f6d58e, #c6903b);
+  transform: rotate(-8deg);
+}
+.xh-bauble.b2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 10px;
+  height: 6px;
+  margin-left: -5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f7e0a6, #c08a34);
+}
+.xh-star {
+  position: absolute;
+  background: linear-gradient(135deg, #fff8e2 0%, #f4cc76 52%, #c58d36 100%);
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  filter: drop-shadow(0 0 6px rgba(255, 215, 132, .7));
+  z-index: 4;
+  opacity: .9;
+}
+.xh-star.s1 { width: 11px; height: 11px; left: 47%; top: 22%; transform: rotate(14deg); }
+.xh-star.s2 { width: 7px; height: 7px; left: 57%; top: 68%; opacity: .62; }
+.xh-star.s3 { width: 9px; height: 9px; left: 38%; top: 74%; opacity: .55; transform: rotate(22deg); }
+.xh-star.s4 { width: 6px; height: 6px; left: 68%; top: 16%; opacity: .6; }
+.xh-star.s5 { width: 8px; height: 8px; right: 132px; bottom: 14px; opacity: .5; transform: rotate(-12deg); }
+.xh-star.s6 { width: 5px; height: 5px; left: 30%; top: 18%; opacity: .58; }
+:root:not(.no-fx) .xh-star.s1,
+:root:not(.no-fx) .xh-star.s4 { animation: xhTwinkle 3.8s ease-in-out infinite; }
+:root:not(.no-fx) .xh-star.s2,
+:root:not(.no-fx) .xh-star.s5 { animation: xhTwinkle 4.6s ease-in-out .9s infinite; }
+:root:not(.no-fx) .xh-star.s3,
+:root:not(.no-fx) .xh-star.s6 { animation: xhTwinkle 5.4s ease-in-out 1.7s infinite; }
+@keyframes xhTwinkle {
+  0%, 100% { opacity: .35; transform: scale(.8) rotate(0deg); }
+  50% { opacity: .95; transform: scale(1.12) rotate(24deg); }
+}
+.xh-sprig {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 132px;
+  height: 66px;
+  opacity: .26;
+  transform: rotate(-5deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23f3d58a' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2 52 C 30 42, 62 30, 114 8'/%3E%3Cpath d='M22 46 l-8 -12 M34 42 l-6 -14 M48 37 l-4 -15 M62 31 l-2 -15 M78 24 l0 -14 M92 18 l4 -12'/%3E%3Cpath d='M24 45 l12 5 M38 41 l12 4 M52 35 l12 4 M68 29 l12 2 M82 23 l12 1 M96 16 l10 -1'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: rgba(243, 213, 138, .13);
+  border: 1px solid rgba(243, 213, 138, .3);
+  color: var(--eyebrow-hi) !important;
+  letter-spacing: .12em;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.hero .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: linear-gradient(135deg, #fff4d2, #e8b85c);
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  box-shadow: 0 0 6px rgba(255, 215, 132, .7);
+}
+.hero h2 { font-weight: 800; letter-spacing: -.025em; color: #fffaf0; text-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.hero .ava {
+  outline: 2px solid rgba(243, 213, 138, .72);
+  outline-offset: 2px;
+  background: radial-gradient(circle at 32% 26%, #3d8f76 0%, #17604b 46%, #0a352c 100%) !important;
+  border: 1px solid rgba(255, 236, 190, .62) !important;
+  color: #fde9b8 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 -8px 14px rgba(0, 0, 0, .28), 0 8px 18px -6px rgba(0, 0, 0, .55) !important;
+  font-family: var(--disp);
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}
+.hero + .row .btn { min-height: 50px; }
+
+/* ---------------------------------------------------------------------
+   9. TRANG ĐĂNG NHẬP — đêm thông sao, huy hiệu vàng, thiệp kính
+   --------------------------------------------------------------------- */
+/* Nền ảnh rừng thông gốc + lớp phủ gốc của app được giữ nguyên (không ghi đè). */
+.login-bg { color: #f6f0e3; }
+.xmas-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 11%, rgba(255, 255, 255, .95), transparent 2.4px),
+    radial-gradient(1.2px 1.2px at 27% 7%, rgba(243, 213, 138, .9), transparent 2px),
+    radial-gradient(1.4px 1.4px at 78% 10%, rgba(255, 255, 255, .85), transparent 2.2px),
+    radial-gradient(1px 1px at 89% 22%, rgba(243, 213, 138, .85), transparent 1.8px),
+    radial-gradient(1.5px 1.5px at 8% 28%, rgba(255, 255, 255, .7), transparent 2.4px),
+    radial-gradient(1px 1px at 33% 19%, rgba(255, 255, 255, .7), transparent 1.8px),
+    radial-gradient(1.2px 1.2px at 64% 6%, rgba(243, 213, 138, .8), transparent 2px),
+    radial-gradient(1.1px 1.1px at 93% 39%, rgba(255, 255, 255, .65), transparent 1.8px),
+    radial-gradient(1px 1px at 5% 44%, rgba(243, 213, 138, .6), transparent 1.8px),
+    radial-gradient(1.3px 1.3px at 85% 5%, rgba(255, 255, 255, .8), transparent 2px),
+    radial-gradient(1px 1px at 46% 9%, rgba(255, 255, 255, .6), transparent 1.8px),
+    radial-gradient(1.2px 1.2px at 18% 21%, rgba(243, 213, 138, .65), transparent 2px),
+    radial-gradient(1px 1px at 70% 15%, rgba(255, 255, 255, .65), transparent 1.8px),
+    radial-gradient(1.4px 1.4px at 38% 3%, rgba(255, 255, 255, .75), transparent 2.2px);
+}
+.xmas-stars::before,
+.xmas-stars::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(135deg, #fff8e2 0%, #f4cc76 55%, #c58d36 100%);
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  filter: drop-shadow(0 0 10px rgba(255, 215, 132, .85));
+  opacity: .9;
+}
+.xmas-stars::before { width: 13px; height: 13px; left: 14%; top: 15%; transform: rotate(12deg); }
+.xmas-stars::after { width: 9px; height: 9px; right: 13%; top: 20%; transform: rotate(-10deg); opacity: .7; }
+:root:not(.no-fx) .xmas-stars::before { animation: xhTwinkle 4.2s ease-in-out infinite; }
+:root:not(.no-fx) .xmas-stars::after { animation: xhTwinkle 5.2s ease-in-out 1.1s infinite; }
+
+.login-bg .sparkles i { background: radial-gradient(circle, #fff6d8, rgba(255, 246, 216, 0)); }
+.login-bg .wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 400px !important;
+  padding-top: 4.2vh !important;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.xmas-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #f6d992;
+  background: linear-gradient(180deg, rgba(243, 213, 138, .16), rgba(243, 213, 138, .05));
+  border: 1px solid rgba(243, 213, 138, .34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 20px -12px rgba(0, 0, 0, .6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.xmas-ribbon .xr-star { font-size: 9px; color: #f2cf82; text-shadow: 0 0 8px rgba(243, 213, 138, .85); }
+
+.login-bg .logo-glow { width: 128px; height: 128px; }
+.login-bg .logo-glow::before {
+  inset: -8px;
+  background: radial-gradient(circle, rgba(255, 214, 130, .52) 0%, rgba(255, 214, 130, .16) 46%, rgba(255, 214, 130, 0) 72%);
+  filter: blur(8px);
+  animation: glow 5.2s ease-in-out infinite;
+}
+.login-bg .logo-glow::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 213, 138, .45);
+  box-shadow: 0 0 0 7px rgba(243, 213, 138, .06), 0 0 36px rgba(243, 213, 138, .22), inset 0 0 24px rgba(243, 213, 138, .12);
+  pointer-events: none;
+  z-index: 1;
+}
+.login-bg .logo-glow img {
+  width: 106px;
+  height: 106px;
+  padding: 6px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: radial-gradient(circle at 35% 28%, #fffdf7, #f4e8d0);
+  border: 2px solid rgba(243, 213, 138, .8);
+  box-shadow: 0 0 0 6px rgba(243, 213, 138, .13), 0 16px 34px -12px rgba(0, 0, 0, .7), inset 0 2px 5px rgba(255, 255, 255, .9);
+  filter: none;
+}
+
+.login-bg .eyebrow {
+  margin-top: 10px !important;
+  color: #f3d58c !important;
+  letter-spacing: .16em;
+  font-size: 11px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .5);
+}
+.login-bg h1 {
+  margin-top: 8px !important;
+  font-size: 33px !important;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  font-weight: 800;
+  color: #fdf8ec;
+  background: linear-gradient(180deg, #fffdf6 0%, #f9e8c2 76%, #edc979 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .45));
+  text-shadow: none;
+}
+.login-bg h1 + p.muted { color: #d3d7cc; font-size: 13.5px; margin-top: 8px !important; }
+
+.login-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  padding: 22px 18px 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 244, 218, .13) 0%, rgba(255, 244, 218, .03) 26%, rgba(6, 24, 20, .42) 100%),
+    rgba(9, 30, 26, .44);
+  border: 1px solid rgba(243, 213, 138, .28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 205, .34),
+    inset 0 0 0 1px rgba(255, 255, 255, .035),
+    0 36px 72px -28px rgba(0, 0, 0, .88),
+    0 8px 24px -12px rgba(0, 0, 0, .5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  backdrop-filter: blur(26px) saturate(1.5);
+}
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(243, 213, 138, .8), transparent);
+  pointer-events: none;
+}
+.login-card::after {
+  content: "";
+  position: absolute;
+  right: -46px;
+  bottom: -64px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 213, 138, .16) 0%, rgba(243, 213, 138, 0) 70%);
+  pointer-events: none;
+}
+.login-card > * { position: relative; z-index: 1; }
+
+.login-bg .field label {
+  color: #e7d6b0;
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+.login-bg .input {
+  padding: 14px 16px;
+  border-radius: 17px;
+  background: rgba(255, 250, 236, .075);
+  border: 1px solid rgba(243, 213, 138, .24);
+  color: #fffaf0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 2px 8px rgba(0, 0, 0, .14);
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.login-bg .input::placeholder { color: rgba(255, 244, 220, .38); }
+.login-bg .input:focus {
+  background: rgba(255, 250, 236, .11);
+  border-color: rgba(243, 213, 138, .78);
+  box-shadow: 0 0 0 4px rgba(243, 213, 138, .16), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+.login-bg .check span { color: #d3d6ca; }
+.login-bg .check .box { border-color: rgba(243, 213, 138, .48); }
+.login-bg .check input:checked + .box {
+  background: linear-gradient(180deg, #f6d991, #d8a545);
+  border-color: rgba(243, 213, 138, .92);
+  color: #1d2a22;
+}
+.login-bg #loginBtn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  min-height: 54px;
+  color: #26301f;
+  font-weight: 800;
+  letter-spacing: .01em;
+  text-shadow: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .58) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(135deg, #fbe7ae 0%, #e7ba5e 46%, #c89438 100%);
+  border: 1px solid rgba(255, 246, 216, .7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(110, 70, 10, .25), 0 18px 36px -14px rgba(226, 170, 70, .72);
+}
+.login-bg #loginBtn::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -30%;
+  width: 26%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .6), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+:root:not(.no-fx) .login-bg #loginBtn::after { animation: xmasBtnShine 3.8s ease-in-out 1s infinite; }
+@keyframes xmasBtnShine {
+  0% { transform: translateX(0) skewX(-18deg); }
+  45%, 100% { transform: translateX(760%) skewX(-18deg); }
+}
+.login-bg .bio {
+  background: rgba(255, 250, 236, .08);
+  box-shadow: inset 0 0 0 1px rgba(243, 213, 138, .22);
+  color: #f6e7c4;
+}
+.login-bg .authmsg.ok { background: rgba(114, 230, 171, .14); color: #9df2c2; }
+.login-bg .authmsg.err { background: rgba(255, 141, 141, .14); color: #ffb1b1; }
+
+/* ---------------------------------------------------------------------
+   10. SHEET, TOAST, CÁC THÀNH PHẦN KHÁC
+   --------------------------------------------------------------------- */
+.sheet {
+  border: 1px solid rgba(243, 213, 138, .5);
+  background: linear-gradient(180deg, rgba(255, 250, 240, .96) 0%, rgba(250, 243, 230, .93) 100%);
+  box-shadow: var(--glass-hi), 0 -12px 60px -16px rgba(20, 35, 25, .45), 0 30px 70px -20px rgba(0, 0, 0, .5);
+}
+:root[data-theme="dark"] .sheet, :root.auto-dark .sheet {
+  border-color: rgba(247, 217, 150, .24);
+  background: linear-gradient(180deg, rgba(26, 48, 40, .97) 0%, rgba(12, 28, 23, .96) 100%);
+}
+.sheet .grip { background: rgba(201, 151, 63, .42); }
+.sheet h3 { color: var(--ink); }
+.toast {
+  border: 1px solid rgba(243, 213, 138, .45);
+  background: linear-gradient(180deg, rgba(255, 252, 244, .9) 0%, rgba(255, 246, 230, .7) 100%), var(--glass);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .toast, :root.auto-dark .toast {
+  border-color: rgba(247, 217, 150, .26);
+  background: linear-gradient(180deg, rgba(255, 244, 216, .1) 0%, rgba(255, 244, 216, .02) 100%), var(--glass);
+}
+.note { border-radius: 22px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(201, 151, 63, .22); }
+.export-cta {
+  border: 1px solid rgba(255, 244, 210, .55);
+  box-shadow: 0 16px 30px -14px rgba(191, 154, 70, .7), inset 0 1px 0 rgba(255, 255, 255, .65);
+}
+.cal-legend, .legend .lg { border-radius: 18px; }
+
+/* cuộn mượt & vùng chạm tự nhiên */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .xmas-snow, .xh-star, .xmas-stars::before, .xmas-stars::after { animation: none !important; }
+}
+
+/* thu gọn khoảng trống trên màn nhỏ thấp (iPhone SE) */
+@media (max-height: 700px) {
+  .login-bg .wrap { padding-top: 2vh !important; }
+  .login-bg .logo-glow { width: 112px; height: 112px; }
+  .login-bg .logo-glow img { width: 92px; height: 92px; }
+  .login-card { padding: 18px 16px 16px; }
+}
