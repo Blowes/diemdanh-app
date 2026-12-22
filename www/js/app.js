@@ -1891,7 +1891,7 @@ window.debugSheet = debugSheet; window.toggleDebug = toggleDebug; window.clearDe
 //  (ảnh trong localStorage, tài khoản trong Keystore, cookie, cài đặt). Cài xong APK tự xoá.
 //  iOS / web: chỉ báo có bản mới + mở trang phát hành.
 // ============================================================
-const UPDATE_REPO = "Blowes/diemdanh-app", APP_VERSION = "1.10", UPD_KEY = "bgl-update-pending";
+const UPDATE_REPO = "Blowes/diemdanh-app", APP_VERSION = "1.11.1", UPD_KEY = "bgl-update-pending";
 const _upd = () => window.Capacitor?.Plugins?.AppUpdate;
 // Số thay đổi điểm danh chưa Xác nhận (chỉ nằm trong bộ nhớ) — cài bản mới sẽ đóng app làm mất chúng
 const updUnsent = () => { try { return Object.values(CX).reduce((n, c) => { const A = c && c.att; return n + (A && A.loaded ? (A.saving ? Math.max(1, changeCount(A)) : changeCount(A)) : 0); }, 0); } catch { return 0; } };
@@ -1972,6 +1972,10 @@ async function updCheck() {
   const ver = parseTag(rel.tag_name);
   if (!ver) return updPaint(updMsg("warn", "Không đọc được số phiên bản mới", `Bản phát hành có tag "${esc(rel.tag_name || "")}" không đúng dạng v1.2 — báo admin kiểm tra lại.`, updBtns()));
   const d = rel.published_at ? new Date(rel.published_at) : null, date = d && !isNaN(d) ? fmtDate(toISO(d)) : "";
+  // Kiểm tra thủ công: ghi luôn kết quả vào bộ nhớ đệm của Trang chủ để thanh "Có bản mới" hiện ngay,
+  // không phải chờ lần tự kiểm tra kế tiếp.
+  store.set(UPD_AUTO_KEY, { at: Date.now(), v: ver, min: parseMinCode(rel.body), n: updShortNotes(rel.body) });
+  paintHomeUpd();
   if (cmpVer(ver, cur.name) <= 0) return updPaint(updMsg("check", `Bạn đang dùng bản mới nhất (v${esc(cur.name)})`, `Bản mới nhất trên GitHub: v${esc(ver)}${date ? " · phát hành " + date : ""}`, updBtns()));
   const asset = pickApk(rel.assets);
   _updRel = { ver, asset, rel, url: /^https:\/\/github\.com\//i.test(rel.html_url || "") ? rel.html_url : `https://github.com/${UPDATE_REPO}/releases/latest` };
@@ -2149,11 +2153,11 @@ async function updStartup() {
   } catch {}
 }
 
-// ---- Tự kiểm tra ngầm (Android): lúc mở / quay lại app, có mạng, tối đa 1 lần / 24 giờ -> có bản mới thì hiện thanh nhỏ
+// ---- Tự kiểm tra ngầm (Android): lúc mở / quay lại app, có mạng, tối đa 1 lần / 30 phút -> có bản mới thì hiện thanh nhỏ
 //      "Có bản mới vX — Cập nhật" (bấm mở bảng cập nhật). Bản đang cài có versionCode < minVersionCode của bản mới nhất
 //      -> màn chặn chỉ cho Cập nhật (vẫn do người dùng bấm tải / cài, không ép cài). Nhớ kết quả để mở app offline vẫn chặn.
 const UPD_AUTO_KEY = "bgl-update-auto";   // { at: lần kiểm tra cuối (ms), v: bản mới nhất, min: minVersionCode, n: tóm tắt ghi chú }
-const UPD_AUTO_EVERY = 6 * 36e5;          // tự kiểm tra tối đa 6 giờ / lần
+const UPD_AUTO_EVERY = 30 * 60e3;         // tự kiểm tra tối đa 30 phút / lần (bản mới hiện sớm trên Trang chủ)
 let _updAutoBusy = false;
 async function updAuto() {
   const P = _upd(), plat = window.Capacitor?.getPlatform && window.Capacitor.getPlatform();
@@ -2166,7 +2170,7 @@ async function updAuto() {
     const block = (v) => (updUnsent() ? updBanner(v) : updBlock(v));
     if (must(last)) block(last.v);
     const age = Date.now() - (Number(last.at) || 0);
-    if (!must(last) && age >= 0 && age < UPD_AUTO_EVERY) return paintHomeUpd();    // đã kiểm tra trong 24 giờ (đang bị chặn thì luôn kiểm tra lại: admin có thể đã hạ mức)
+    if (!must(last) && age >= 0 && age < UPD_AUTO_EVERY) return paintHomeUpd();    // đã kiểm tra trong 30 phút (đang bị chặn thì luôn kiểm tra lại: admin có thể đã hạ mức)
     if (navigator.onLine === false) return;
     let rel;
     try { rel = await fetchLatestRelease(); }
@@ -3174,7 +3178,7 @@ async function init() {
       if (location.hash && !["#/home", "#/", ""].includes(location.hash)) history.back();
       else window.Capacitor.Plugins.App.exitApp();
     });
-    // app ở nền -> dừng đồng bộ; quay lại -> chạy ngay + tự kiểm tra cập nhật (tối đa 1 lần / 24 giờ)
+    // app ở nền -> dừng đồng bộ; quay lại -> chạy ngay + tự kiểm tra cập nhật (tối đa 1 lần / 30 phút)
     try { const h = window.Capacitor.Plugins.App.addListener("appStateChange", (s) => pollBg(!(s && s.isActive))); if (h && h.catch) h.catch(() => {}); } catch {}
     // quay lại app (vd. bấm Huỷ ở trình cài đặt) -> nhắc cài bản cập nhật đã tải
     if (_upd()) try { const A = window.Capacitor.Plugins.App; [A.addListener("resume", () => updOnResume()), A.addListener("appStateChange", (s) => { if (s && s.isActive) updOnResume(); })].forEach((h) => { if (h && h.catch) h.catch(() => {}); }); } catch {}
